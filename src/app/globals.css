@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #f5e6c8;
+  --color-parchment-dark: #e8d5a8;
+  --color-parchment-light: #faf3e6;
+  --color-ink: #2c1810;
+  --color-ink-light: #5c4033;
+  --color-seal: #8b2500;
+  --color-seal-light: #c13b1a;
+  --color-pigeon: #6b5b4f;
+  --color-pigeon-light: #8b7d6b;
+  --color-sky: #87ceeb;
+  --color-sky-dark: #4a90b8;
+  --color-feather: #d4a855;
+  --color-feather-light: #e8c36a;
+}
+
+@keyframes fly {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  25% { transform: translateX(15px) translateY(-8px) rotate(-3deg); }
+  50% { transform: translateX(30px) translateY(0) rotate(0deg); }
+  75% { transform: translateX(15px) translateY(8px) rotate(3deg); }
+  100% { transform: translateX(0) translateY(0) rotate(0deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pigeonFly {
+  0% { transform: translateX(-100%) scaleX(-1); }
+  100% { transform: translateX(calc(100vw + 100%)) scaleX(-1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(139, 37, 0, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(139, 37, 0, 0.6); }
+}
+
+@keyframes progress-bar {
+  from { width: 0%; }
+}
+
+.animate-fly {
+  animation: fly 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-pigeon-fly {
+  animation: pigeonFly 8s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  border-radius: 12px;
+  z-index: 1;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4a97d;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a08060;
+}
+
+/* Message bubble animations */
+.message-bubble {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Cross-fade for panel enter/exit */
+.animate-cross-fade-in {
+  animation: crossFadeIn 0.3s ease-out both;
+}
+@keyframes crossFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Shared easing curves for pigeon-themed motion */
+.transition-pigeon {
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Smooth progress bar fills (flight progress) */
+.progress-fill {
+  transition: width 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Parchment paper-like hover elevation */
+.hover-lift {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Envelope flap open/close for in-flight messages */
+.envelope-flap {
+  transition: transform 0.3s ease-out;
+}
+
+/* Subtle pulse for unread badges — replaced default pulse-glow */
+.animate-subtle-pulse {
+  animation: subtlePulse 2s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Stagger children animation (for lists like stats grid) */
+.animate-stagger {
+  animation: staggerIn 0.5s ease-out both;
+}
+
+/* Staggered delays for stats grid children */
+#stats-grid > *:nth-child(1) { animation-delay: 0.05s; }
+#stats-grid > *:nth-child(2) { animation-delay: 0.1s; }
+#stats-grid > *:nth-child(3) { animation-delay: 0.15s; }
+#stats-grid > *:nth-child(4) { animation-delay: 0.2s; }
+#stats-grid > *:nth-child(5) { animation-delay: 0.25s; }
+#stats-grid > *:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes staggerIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pigeon "takeoff" swoop — use when sending a message */
+@keyframes takeoff {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-30px) scale(1.1); }
+  100% { transform: translateY(-80px) scale(0.8); opacity: 0; }
+}
+
+/* Paper flutter (subtle continuous idle for floating icons) */
+@keyframes paperFlutter {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-3px); }
+}
+.animate-paper-flutter {
+  animation: paperFlutter 4s ease-in-out infinite;
+}
+
+/* Paper texture effect */
+.paper-texture {
+  background-image: url('/images/envelope-bg.png');
+  background-size: cover;
+}
+
+/* Pigeon "takeoff" utility — apply when sending a message */
+.animate-takeoff {
+  animation: takeoff 0.6s ease-out 0.2s both;
+}
+
+/* Slow background pigeon sway for parallax depth */
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+.animate-sway {
+  animation: sway 12s ease-in-out infinite;
+}
+
+/* Better text wrapping */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fly, .animate-float, .animate-fade-in, .animate-slide-in,
+  .animate-pigeon-fly, .animate-pulse-glow, .animate-subtle-pulse,
+  .animate-stagger, .animate-takeoff, .animate-paper-flutter, .animate-sway {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .hover-lift:hover {
+    transform: none !important;
+  }
+  .progress-fill {
+    transition: none !important;
+  }
+}
